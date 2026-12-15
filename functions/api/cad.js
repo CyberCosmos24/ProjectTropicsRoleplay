@@ -38,7 +38,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
   // City-wide units and calls.
   let city = null;
   // Accept any variable whose name mentions "community" (e.g. CDE_COMMUNITY_ID, CDE_Community_ID).
-  const communityKey = Object.keys(env).find(k => /community/i.test(k) && typeof env[k] === "string" && env[k].trim());
+  const communityKey = Object.keys(env).find(k => /community|^cde_id$/i.test(k) && typeof env[k] === "string" && env[k].trim());
   const communityId = communityKey ? env[communityKey].trim() : "";
   if (communityId) {
     try {
@@ -56,7 +56,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
       };
     } catch (e) { problems.push(msg(e)); }
   } else {
-    problems.push("No community ID variable found (name it like CDE_COMMUNITY_ID)");
+    problems.push("No community ID variable found (CDE_ID)");
   }
 
   // Reports filed in the last 30 days, counted by officer and type. Subjects are never read out.
