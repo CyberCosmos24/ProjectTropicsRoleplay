@@ -170,20 +170,23 @@
     cadBlocks.forEach(function (block) {
       var dept = block.getAttribute("data-cad");
       var police = dept === "lapd" || dept === "lasd" || dept === "chp";
-      var wantsRoster = police || dept === "dot";
+      var wantsRoster = police || dept === "dot" || dept === "comms";
       var rosterReq = wantsRoster ? getJSON((CFG.rosterApi || "/api/roster") + "?dept=" + encodeURIComponent(dept)).catch(function () { return null; }) : Promise.resolve(null);
       Promise.all([cadReq.catch(function () { return null; }), rosterReq]).then(function (res) {
         var cad = res[0], roster = res[1], city = cad && cad.city, rows = [], src = [];
         var onDuty = roster && Array.isArray(roster.members) ? roster.members.filter(function (m) { return m.onDuty; }).length : null;
+        // CAD reports carry no department, so they are matched to roster names; show only real matches.
         var reports = reportsFor(cad, roster);
+        if (!reports) reports = null;
         if (police) {
           if (roster) rows.push(stat(dept === "chp" ? "Officers" : dept === "lasd" ? "Deputies" : "Officers", fmt(roster.members.length)));
           if (onDuty != null) rows.push(stat("On duty now", fmt(onDuty)));
           if (reports != null) rows.push(stat("Reports, last " + cad.reports.days + " days", fmt(reports)));
           if (city) rows.push(stat("911 calls in the city, last 24 hours", fmt(city.calls.last24h)));
         } else if (dept === "comms") {
+          if (city) rows.push(stat("Dispatchers on duty", fmt(city.departments.dispatch.online)));
+          else if (onDuty != null) rows.push(stat("Dispatchers on duty", fmt(onDuty)));
           if (city) {
-            rows.push(stat("Dispatchers on duty", fmt(city.departments.dispatch.online)));
             rows.push(stat("Calls handled, last 24 hours", fmt(city.calls.last24h)));
             rows.push(stat("Calls waiting now", fmt(city.calls.waiting)));
           }
