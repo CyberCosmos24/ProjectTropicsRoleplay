@@ -842,3 +842,5 @@ kbd {
   .lr-name { grid-column: 1 / -1; }
   .lr-flags { grid-column: 1 / -1; justify-content: flex-start; }
 }
+.live-roster:not([hidden]) + [data-roster-fallback] { padding-top: 8px; }
+.live-roster:not([hidden]) + [data-roster-fallback] .note { margin-top: 40px !important; }
