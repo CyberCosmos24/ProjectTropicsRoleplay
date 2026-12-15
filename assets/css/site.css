@@ -844,3 +844,18 @@ kbd {
 }
 .live-roster:not([hidden]) + [data-roster-fallback] { padding-top: 8px; }
 .live-roster:not([hidden]) + [data-roster-fallback] .note { margin-top: 40px !important; }
+
+/* ---------- CDE CAD numbers on department sections ---------- */
+.cad-block { margin-top: 6px; }
+.cad-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin: 0; border-top: 2px solid var(--ink); }
+.cad-stats div { padding: 14px 14px 12px 0; border-bottom: 1.5px solid var(--line-soft); }
+.cad-stats dt { color: var(--ink-2); font-size: .92rem; line-height: 1.3; }
+.cad-stats dd { margin: 6px 0 0; font: italic 800 2.1rem/1 var(--display); }
+.cad-src { margin: 10px 0 0; color: var(--ink-3); font-size: .88rem; }
+.biz-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 30px; padding: 20px 22px; border: 2px solid var(--ink); border-radius: 16px; background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: 5px 5px 0 var(--gold); }
+.biz-card:hover { color: var(--ink); transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--gold); }
+.biz-card-text { display: grid; gap: 4px; max-width: 46ch; color: var(--ink-2); }
+.biz-card-title { font: italic 800 1.6rem/1 var(--display); color: var(--ink); }
+.biz-card .go { font: italic 700 1.15rem/1 var(--display); white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+.reel-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.reel-pills .reel-status { margin-bottom: 0; }

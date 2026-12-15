@@ -132,6 +132,79 @@
     }, function () { /* keep the roster links */ });
   }
 
+  /* ---------- CDE CAD numbers (home status pill and department sections) ----------
+     Comes from the site's /api/cad helper. Anything that can't load stays hidden. */
+  var cadLine = $("[data-cad-line]"), cadBlocks = $$("[data-cad]");
+  if ((cadLine || cadBlocks.length) && CFG.cad !== false && window.fetch) {
+    var fmt = function (v) { return Number(v || 0).toLocaleString("en-US"); };
+    var getJSON = function (u) { return fetch(u, { headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    var cadReq = getJSON((CFG.cadApi || "/api/cad"));
+    cadReq.then(function (cad) {
+      var city = cad && cad.city;
+      if (cadLine && city) {
+        cadLine.textContent = fmt(city.units.online) + " units on duty, " + fmt(city.calls.active) + " active " + (city.calls.active === 1 ? "call" : "calls");
+        cadLine.hidden = false;
+      }
+    }, function () { /* CAD not reachable: keep the pill hidden */ });
+
+    // Match a report's officer to a roster member by callsign or name.
+    var norm = function (t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+    var reportsFor = function (cad, roster) {
+      if (!cad || !cad.reports || !roster || !Array.isArray(roster.members)) return null;
+      var keys = [];
+      roster.members.forEach(function (m) {
+        var c = norm(m.callsign), nm = norm(m.name);
+        if (c.length >= 2) keys.push(c);
+        if (nm.length >= 4) keys.push(nm);
+      });
+      if (!keys.length) return null;
+      var count = 0;
+      (cad.reports.byOfficer || []).forEach(function (o) {
+        var off = " " + norm(o.officer) + " ";
+        if (keys.some(function (k) { return off.indexOf(" " + k + " ") > -1; })) count += o.n;
+      });
+      return count;
+    };
+    var stat = function (label, value) { return '<div><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>'; };
+
+    cadBlocks.forEach(function (block) {
+      var dept = block.getAttribute("data-cad");
+      var police = dept === "lapd" || dept === "lasd" || dept === "chp";
+      var wantsRoster = police || dept === "dot";
+      var rosterReq = wantsRoster ? getJSON((CFG.rosterApi || "/api/roster") + "?dept=" + encodeURIComponent(dept)).catch(function () { return null; }) : Promise.resolve(null);
+      Promise.all([cadReq.catch(function () { return null; }), rosterReq]).then(function (res) {
+        var cad = res[0], roster = res[1], city = cad && cad.city, rows = [], src = [];
+        var onDuty = roster && Array.isArray(roster.members) ? roster.members.filter(function (m) { return m.onDuty; }).length : null;
+        var reports = reportsFor(cad, roster);
+        if (police) {
+          if (roster) rows.push(stat(dept === "chp" ? "Officers" : dept === "lasd" ? "Deputies" : "Officers", fmt(roster.members.length)));
+          if (onDuty != null) rows.push(stat("On duty now", fmt(onDuty)));
+          if (reports != null) rows.push(stat("Reports, last " + cad.reports.days + " days", fmt(reports)));
+          if (city) rows.push(stat("911 calls in the city, last 24 hours", fmt(city.calls.last24h)));
+        } else if (dept === "comms") {
+          if (city) {
+            rows.push(stat("Dispatchers on duty", fmt(city.departments.dispatch.online)));
+            rows.push(stat("Calls handled, last 24 hours", fmt(city.calls.last24h)));
+            rows.push(stat("Calls waiting now", fmt(city.calls.waiting)));
+          }
+        } else if (dept === "dot") {
+          if (city) rows.push(stat("Tow units on duty", fmt(city.departments.tow.online)));
+          if (reports != null) rows.push(stat("Reports, last " + cad.reports.days + " days", fmt(reports)));
+        } else if (dept === "civ") {
+          if (city) rows.push(stat("Civilians on duty in the CAD", fmt(city.departments.civilian.online)));
+          if (cad && cad.reports) rows.push(stat("Reports filed city-wide, last " + cad.reports.days + " days", fmt(cad.reports.total)));
+        }
+        if (!rows.length) return;
+        if (roster) src.push("FiveRoster");
+        if (cad) src.push("CDE CAD");
+        $("[data-cad-stats]", block).innerHTML = rows.join("");
+        var t = new Date((cad && cad.updated) || (roster && roster.updated));
+        $("[data-cad-src]", block).textContent = "From " + src.join(" and ") + (isNaN(t) ? "" : ", updated " + t.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })) + ".";
+        block.hidden = false;
+      });
+    });
+  }
+
   /* ---------- Links from config ---------- */
   var LINKS = { discord: CFG.discordInvite, status: CFG.statusPage, cad: CFG.cad, cadCommunity: CFG.cadCommunity, businesses: CFG.businesses, fivem: CFG.fivemJoinUrl };
   $$("[data-link]").forEach(function (a) {

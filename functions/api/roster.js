@@ -26,6 +26,7 @@ const DEPTS = {
   lasd: { env: "ROSTER_LASD", match: /\b(lasd|bcso|lacsd)\b|sheriff/i },
   chp: { env: "ROSTER_CHP", match: /\b(chp|sast|sahp)\b|highway|trooper/i },
   comms: { env: "ROSTER_COMMS", match: /\b(lac|sacd|comms?)\b|communication|dispatch/i },
+  dot: { env: "ROSTER_DOT", match: /\b(dot|sadot)\b|transportation/i },
 };
 
 export async function onRequestGet({ request, env, waitUntil }) {
