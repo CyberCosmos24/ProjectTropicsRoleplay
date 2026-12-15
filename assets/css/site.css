@@ -794,7 +794,7 @@ kbd {
 }
 .banner-sky .stars { position: absolute; inset: 0 0 45% 0; }
 .banner-sky .stars circle { fill: var(--star); }
-.page-head.banner-b .wrap { padding-bottom: min(14.4vw, 210px); }
+.page-head.banner-b .wrap { padding-bottom: calc(min(14.375vw, 230px) + 32px); } /* skyline height plus a gap so the art never touches the text */
 .page-head.banner-b .skyline { display: block; left: 0; right: 0; width: 100%; height: auto; aspect-ratio: 160 / 23; max-height: 230px; opacity: 1; z-index: 1; }
 .page-head.banner-b .crumbs, .page-head.banner-b .crumbs a, .page-head.banner-b p { color: #1d1208; }
 :root[data-theme="dark"] .page-head.banner-b .crumbs, :root[data-theme="dark"] .page-head.banner-b .crumbs a, :root[data-theme="dark"] .page-head.banner-b p { color: var(--ink); }
@@ -802,7 +802,7 @@ kbd {
   :root:not([data-theme="light"]) .page-head.banner-b .crumbs, :root:not([data-theme="light"]) .page-head.banner-b .crumbs a, :root:not([data-theme="light"]) .page-head.banner-b p { color: var(--ink); }
 }
 .page-head.banner-b h1 { color: #F4FBFF; }
-@media (max-width: 900px) { .page-head.banner-b .wrap { padding-bottom: 110px; } .page-head.banner-b .skyline { height: 110px; aspect-ratio: auto; } }
+@media (max-width: 900px) { .page-head.banner-b .wrap { padding-bottom: 138px; } .page-head.banner-b .skyline { height: 110px; aspect-ratio: auto; } }
 .version-switch a { cursor: pointer; }
 @media (max-width: 900px) { html { scroll-padding-top: 150px; } }
 
