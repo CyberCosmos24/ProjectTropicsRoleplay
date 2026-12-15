@@ -1,31 +1,208 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Project Tropics Roleplay — professional, community-driven FiveM roleplay.">
-  <meta name="theme-color" content="#000000">
-  <title>Home | Project Tropics Roleplay</title>
-  <link rel="icon" href="assets/branding/Transparen_Logoo.png">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/navbar.css">
-  <link rel="stylesheet" href="css/cards.css">
-  <link rel="stylesheet" href="css/footer.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/responsive.css">
-  <script src="js/config.js" defer></script>
-  <script src="js/components.js" defer></script>
-  <script src="js/page-renderers.js" defer></script>
-  <script src="js/navigation.js" defer></script>
-  <script src="js/faq.js" defer></script>
-  <script src="js/animations.js" defer></script>
-  <script src="js/main.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Tropics Roleplay | Los Angeles FiveM Community</title>
+<meta name="claude:search" content="Website for Project Tropics Roleplay, a Los Angeles themed FiveM roleplay community. Visitors browse departments, applications, rules, the penal code and a photo gallery. Bold tilted lettering, a sunset skyline by day and LA at night in dark mode.">
+<meta name="description" content="Project Tropics Roleplay is a serious, story-driven FiveM roleplay community set in Los Angeles, with LAPD, LASD, CHP, LA Communications, DOT and Civilian Operations.">
+<meta name="theme-color" content="#F6B057" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#150E27" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Project Tropics Roleplay | Los Angeles FiveM Community">
+<meta property="og:description" content="Project Tropics Roleplay is a serious, story-driven FiveM roleplay community set in Los Angeles, with LAPD, LASD, CHP, LA Communications, DOT and Civilian Operations.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://projecttropicsrp.com/assets/img/logo-1200.webp">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/barlowcond-800i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/gallery/patrol/ptrp-chp-park1.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem("pt-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
 </head>
 <body data-page="home">
-  <a class="sr-only" href="#page-content">Skip to main content</a>
-  <header id="global-navbar"></header>
-  <main id="page-content"></main>
-  <footer id="global-footer"></footer>
-  <noscript>This website requires JavaScript to render shared components. Please enable JavaScript.</noscript>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Project Tropics Roleplay home">
+      <img src="assets/img/logo-160.webp" alt="" width="52" height="52">
+      <span>Project Tropics<small>Roleplay &middot; Los Angeles</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="departments.html">Departments</a><a href="applications.html">Applications</a><a href="rosters.html">Rosters</a><a href="rules.html">Rules</a><a href="resources.html">Resources</a><a href="gallery.html">Gallery</a><a class="btn btn--sm" href="https://discord.com/invite/ySwWpH8FgH" data-link="discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85a.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.92 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.6.1 18.08a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.07.07 0 0 1 .08 0l.37.3a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.68a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>Join our Discord</a></nav>
+    <div class="header-tools">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch light or dark mode" title="Switch light or dark mode"><span class="sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"/></svg></span></button>
+      <a class="btn btn--sm" href="https://discord.com/invite/ySwWpH8FgH" data-link="discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85a.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.92 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.6.1 18.08a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.07.07 0 0 1 .08 0l.37.3a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.68a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>Discord</a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main"><section class="hero hero-b" data-reel aria-label="Scenes from the city">
+  <div class="reel" aria-hidden="true"><div class="slide on" data-caption="CHP under the palms"><img src="assets/img/gallery/patrol/ptrp-chp-park1.webp" fetchpriority="high" alt="" width="1920" height="1080" decoding="async"></div><div class="slide" data-caption="LASD in the snowy hills"><img data-src="assets/img/gallery/patrol/ptrp-lasd-tahoe-snow.webp" alt="" width="1920" height="1080" decoding="async"></div><div class="slide" data-caption="CHP lights up"><img data-src="assets/img/gallery/patrol/ptrp-chp-charger-lights.webp" alt="" width="1920" height="1080" decoding="async"></div><div class="slide" data-caption="LAPD sergeant geared up"><img data-src="assets/img/gallery/patrol/ptrp-lapd-sergeant-gear.webp" alt="" width="1920" height="1080" decoding="async" style="object-position:72% center"></div><div class="slide" data-caption="CHP arrest on Pearblossom Hwy"><img data-src="assets/img/gallery/patrol/ptrp-chp-arrest.webp" alt="" width="1920" height="1080" decoding="async"></div><div class="slide" data-caption="Late-night line-up in Antelope Valley"><img data-src="assets/img/gallery/civilian/ptrp-night-lineup.webp" alt="" width="1920" height="1080" decoding="async"></div></div>
+  <div class="wrap">
+    <span class="reel-status"><span class="dot" data-server-dot></span><span data-server-line>Checking the city</span></span>
+    <h1 class="hero-title sticker"><span class="tilt"><span class="lead-in">Your story starts in</span><span class="big">Los Angeles</span></span></h1>
+    <p class="hero-copy">A serious, story-driven FiveM roleplay server. Wear the badge, run a business or build a crew, and play it all out across LA.</p>
+    <div class="btn-row"><a class="btn" href="https://discord.com/invite/ySwWpH8FgH" data-link="discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85a.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.92 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.6.1 18.08a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.07.07 0 0 1 .08 0l.37.3a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.68a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>Join our Discord</a><a class="btn btn--gold" href="https://cfx.re/join/vg47ee" data-link="fivem" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></svg>Connect in FiveM</a></div>
+    <div class="reel-controls">
+      <button class="icon-btn reel-pause" type="button" aria-label="Pause slideshow"><span class="pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></button>
+      <div class="reel-bars"><button type="button" aria-label="Show shot 1" class="on"><span></span></button><button type="button" aria-label="Show shot 2"><span></span></button><button type="button" aria-label="Show shot 3"><span></span></button><button type="button" aria-label="Show shot 4"><span></span></button><button type="button" aria-label="Show shot 5"><span></span></button><button type="button" aria-label="Show shot 6"><span></span></button></div>
+      <span class="reel-caption" aria-live="off" data-reel-caption>CHP under the palms</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Three ways into the city</h2>
+      <p>Start playing today, or apply when you are ready. Either way, read the rules and bring a working mic.</p>
+    </div>
+    <div class="ways">
+      <div><span class="tag tag--free">No application</span><h3>Fly in as a Tropical Explorer</h3>
+        <p>Join our Discord to get the Tropical Explorer role and play as a civilian right away.</p><a class="btn btn--sm" href="https://discord.com/invite/ySwWpH8FgH" data-link="discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85a.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.92 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.6.1 18.08a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.07.07 0 0 1 .08 0l.37.3a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.68a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>Join our Discord</a></div>
+      <div><span class="tag">Quick application</span><h3>Wear the badge or run dispatch</h3>
+        <p>LAPD, LASD, CHP, LA Communications and DOT each take a short application. We keep it simple.</p><a class="btn btn--sm btn--gold" href="applications.html">See applications</a></div>
+      <div><span class="tag">Before you play</span><h3>Rules and a working mic</h3>
+        <p>Read our community rules and make sure your microphone is clear before you join the city.</p><a class="btn btn--sm btn--ghost" href="rules.html">Read the rules</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--band" id="departments">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Six departments, one city</h2>
+      <p>Start today as a civilian, or apply to patrol the city, the county, the freeways or the dispatch console.</p>
+    </div>
+    <div class="lineup"><a href="departments.html#lapd">
+  <span class="abbr sticker">LAPD</span>
+  <div><div class="name-row"><span class="badge" data-badge="lapd"><span>LAPD</span></span><h3>Los Angeles Police Department</h3></div><p>Protect and serve the City of Los Angeles. Patrol the streets, respond to calls and investigate crime in the heart of the city.</p><div class="meta"><span class="tag">Quick application</span><span class="tag tag--open" data-status="lapd">Open</span></div></div>
+  <figure><img src="assets/img/departments/lapd.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></figure>
+</a><a href="departments.html#lasd">
+  <span class="abbr sticker">LASD</span>
+  <div><div class="name-row"><span class="badge" data-badge="lasd"><span>LASD</span></span><h3>Los Angeles County Sheriff&#x27;s Department</h3></div><p>Keep the peace across LA County, from unincorporated communities to the hills. A tradition of service without fear.</p><div class="meta"><span class="tag">Quick application</span><span class="tag tag--open" data-status="lasd">Open</span></div></div>
+  <figure><img src="assets/img/departments/lasd.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></figure>
+</a><a href="departments.html#chp">
+  <span class="abbr sticker">CHP</span>
+  <div><div class="name-row"><span class="badge" data-badge="chp"><span>CHP</span></span><h3>California Highway Patrol</h3></div><p>Own the freeways. Traffic enforcement, high-speed pursuits and collision investigations across California&#x27;s highways.</p><div class="meta"><span class="tag">Quick application</span><span class="tag tag--open" data-status="chp">Open</span></div></div>
+  <figure><img src="assets/img/departments/chp.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></figure>
+</a><a href="departments.html#comms">
+  <span class="abbr sticker">COMMS</span>
+  <div><div class="name-row"><span class="badge" data-badge="comms"><span>COMMS</span></span><h3>Los Angeles Communications</h3></div><p>The voice on the radio. Take 911 calls and dispatch every unit in the city from our CAD and radio panel. No FiveM needed.</p><div class="meta"><span class="tag">Quick application</span><span class="tag tag--open" data-status="comms">Open</span></div></div>
+  <figure><img src="assets/img/departments/comms.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></figure>
+</a><a href="departments.html#civ">
+  <span class="abbr sticker">CIV</span>
+  <div><div class="name-row"><h3>Civilian Operations</h3></div><p>The heartbeat of the city. Fly in today as a Tropical Explorer, then apply to move up the ranks and unlock more tools and vehicles.</p><div class="meta"><span class="tag tag--free">Play today, no application</span><span class="tag tag--open" data-status="civ">Open</span></div></div>
+  <figure><img src="assets/img/departments/civ.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></figure>
+</a><a href="departments.html#dot">
+  <span class="abbr sticker">DOT</span>
+  <div><div class="name-row"><span class="badge" data-badge="dot"><span>DOT</span></span><h3>Department of Transportation</h3></div><p>Keep LA moving. Tow services, roadside assistance, traffic control and scene cleanup across the city.</p><div class="meta"><span class="tag">Quick application</span><span class="tag tag--closed" data-status="dot">Closed</span></div></div>
+  <figure><img src="assets/img/departments/dot.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></figure>
+</a></div>
+  </div>
+</section>
+
+<section class="section" id="updates" data-updates hidden>
+  <div class="wrap">
+    <div class="section-head"><h2>Latest from the city</h2><a class="btn btn--ghost btn--sm" href="https://projecttropicsrp.fivestatus.com/" data-link="status" target="_blank" rel="noopener">All updates and server status</a></div>
+    <div class="updates" data-updates-list></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="collage">
+      <img src="assets/img/gallery/patrol/ptrp-palmdale-patrol-meet.thumb.webp" alt="Patrol units meeting up in Palmdale" width="640" height="360" loading="lazy" decoding="async">
+      <img src="assets/img/gallery/civilian/civtruck.thumb.webp" alt="A civilian pickup under neon lights" width="640" height="360" loading="lazy" decoding="async">
+    </div>
+    <div>
+      <h2>Your city. Your story.</h2>
+      <p class="muted" style="font-size:1.15rem">Whether you are chasing suspects down the 101 or building the most respected business on the boulevard, Project Tropics gives you the tools to tell your story.</p>
+      <ul class="points">
+        <li><strong>Realistic dispatch and comms</strong><span>Structured radio traffic and a CAD that keeps every scene organized.</span></li>
+        <li><strong>Real career progression</strong><span>Promotions, certifications and specialty divisions earned through great roleplay.</span></li>
+        <li><strong>Fair, consistent rules</strong><span>Clear guidelines, enforced evenly, so everyone can enjoy the city.</span></li>
+      </ul>
+      <div class="btn-row"><a class="btn" href="departments.html">View departments</a><a class="btn btn--ghost" href="rules.html">Community rules</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--band">
+  <div class="wrap">
+    <div class="section-head"><h2>Why players choose us</h2><p>We are built around quality roleplay, a respectful community and departments that feel like a career.</p></div>
+    <table class="compare">
+      <thead><tr><th scope="col">What you get</th><th scope="col">Project Tropics</th><th scope="col">Typical servers</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Structured, realistic LA departments</th><td>Yes</td><td>Sometimes</td></tr>
+        <tr><th scope="row">Field training and mentorship for new members</th><td>Yes</td><td>Rarely</td></tr>
+        <tr><th scope="row">Promotions based on roleplay quality</th><td>Yes</td><td>Favoritism</td></tr>
+        <tr><th scope="row">Active, transparent staff team</th><td>Yes</td><td>Hit or miss</td></tr>
+        <tr><th scope="row">Zero tolerance for toxicity</th><td>Yes</td><td>Not enforced</td></tr>
+        <tr><th scope="row">Regular community events</th><td>Yes</td><td>Occasional</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Join in four steps</h2><p>From Discord to your first shift in the city.</p></div>
+    <ol class="steps">
+      <li><h3>Join the Discord</h3><p>You get the Tropical Explorer role as soon as you join. Announcements, applications and support live there too.</p><a href="https://discord.com/invite/ySwWpH8FgH" data-link="discord" target="_blank" rel="noopener">Join now</a></li>
+      <li><h3>Read the rules</h3><p>Learn our community standards and make sure your mic works before you jump in.</p><a href="rules.html">Read the rules</a></li>
+      <li><h3>Fly in as an Explorer</h3><p>Connect through FiveM and play as a civilian right away. No application needed.</p><a href="resources.html#connect">How to connect</a></li>
+      <li><h3>Apply to move up</h3><p>Want the badge, the dispatch console or higher civilian ranks? Send a quick application.</p><a href="applications.html">Apply</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--tight section--band" id="moments">
+  <div class="wrap">
+    <div class="section-head"><h2>Moments from the city</h2><a class="btn btn--ghost btn--sm" href="gallery.html">Open the gallery</a></div>
+    <div class="gallery gallery--strip" id="gallery-grid" data-limit="4"></div>
+  </div>
+</section>
+
+<section class="sky cta" data-anim>
+  <div class="sun" style="bottom:-30%"></div>
+  <svg class="stars" width="100%" height="100%" aria-hidden="true"><circle cx="46.3%" cy="37.3%" r="1" opacity="0.46"/><circle cx="67.7%" cy="33.8%" r="1.6" opacity="0.89"/><circle cx="8.1%" cy="55.4%" r="0.8" opacity="0.79"/><circle cx="16.9%" cy="94.6%" r="1.6" opacity="0.44"/><circle cx="23.8%" cy="11.1%" r="0.8" opacity="0.81"/><circle cx="38.4%" cy="74.6%" r="0.8" opacity="0.90"/><circle cx="20.5%" cy="22.4%" r="1.6" opacity="0.88"/><circle cx="77.3%" cy="91.1%" r="1.6" opacity="0.52"/><circle cx="81.0%" cy="19.9%" r="0.8" opacity="0.88"/><circle cx="5.5%" cy="37.9%" r="1.6" opacity="0.43"/><circle cx="23.7%" cy="73.6%" r="0.8" opacity="0.93"/><circle cx="0.4%" cy="76.4%" r="1" opacity="0.89"/><circle cx="20.3%" cy="0.8%" r="0.8" opacity="0.43"/><circle cx="91.8%" cy="50.1%" r="1.6" opacity="0.67"/><circle cx="19.8%" cy="6.9%" r="1" opacity="0.73"/><circle cx="9.3%" cy="58.0%" r="1" opacity="0.91"/><circle cx="72.0%" cy="4.1%" r="1.2" opacity="0.68"/><circle cx="60.6%" cy="14.9%" r="1.2" opacity="0.79"/><circle cx="57.5%" cy="3.4%" r="1.6" opacity="0.92"/><circle cx="23.7%" cy="61.1%" r="0.8" opacity="0.79"/><circle cx="84.6%" cy="52.2%" r="0.8" opacity="0.87"/><circle cx="11.0%" cy="88.2%" r="1.2" opacity="0.62"/><circle cx="40.2%" cy="98.6%" r="0.8" opacity="0.58"/><circle cx="60.8%" cy="0.1%" r="0.8" opacity="0.48"/><circle cx="44.4%" cy="32.5%" r="0.8" opacity="0.53"/><circle cx="28.5%" cy="51.8%" r="0.8" opacity="0.37"/><circle cx="78.1%" cy="80.8%" r="1.6" opacity="0.56"/><circle cx="77.8%" cy="56.6%" r="0.8" opacity="0.61"/><circle cx="23.1%" cy="96.4%" r="1.6" opacity="0.66"/><circle cx="95.6%" cy="56.0%" r="1" opacity="0.75"/><circle cx="17.1%" cy="84.3%" r="1.2" opacity="0.37"/><circle cx="93.9%" cy="81.0%" r="1.2" opacity="0.92"/><circle cx="98.6%" cy="60.7%" r="0.8" opacity="0.38"/><circle cx="45.0%" cy="78.7%" r="1.2" opacity="0.72"/><circle cx="96.6%" cy="35.5%" r="1" opacity="0.64"/><circle cx="27.8%" cy="96.2%" r="1.2" opacity="0.77"/><circle cx="6.6%" cy="45.1%" r="1.6" opacity="0.70"/><circle cx="80.3%" cy="66.3%" r="1.2" opacity="0.81"/><circle cx="88.0%" cy="49.4%" r="0.8" opacity="0.90"/><circle cx="27.7%" cy="12.8%" r="0.8" opacity="0.45"/></svg>
+  <div class="wrap">
+    <h2 class="sticker sticker--white"><span class="tilt" style="--tilt:-3deg">Ready to hit<br>the streets of LA?</span></h2>
+    <p>Join a growing community of roleplayers. Your badge, your business, your legacy.</p>
+    <div class="btn-row"><a class="btn btn--ink" href="https://discord.com/invite/ySwWpH8FgH" data-link="discord" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85a.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.92 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.6.1 18.08a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.07 0a.07.07 0 0 1 .08 0l.37.3a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.68a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>Join our Discord</a><a class="btn btn--gold" href="applications.html">Apply now</a></div>
+  </div>
+  <svg class="skyline" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path class="city" d="M-10,270h73v30h-73Z M58,256h56v44h-56Z M108,258h81v42h-81Z M185,249h35v51h-35Z M214,275h49v25h-49Z M262,255h41v45h-41Z M300,263h89v37h-89Z M386,272h68v28h-68Z M450,278h49v22h-49Z M494,252h47v48h-47Z M539,220h45v80h-45Z M578,254h83v46h-83Z M660,269h82v31h-82Z M741,222h73v78h-73Z M813,278h42v22h-42Z M849,252h34v48h-34Z M877,257h47v43h-47Z M918,241h44v59h-44Z M960,252h46v48h-46Z M1005,266h78v34h-78Z M1080,277h53v23h-53Z M1131,268h60v32h-60Z M1190,274h50v26h-50Z M1238,240h53v60h-53Z M1287,240h34v60h-34Z M1316,257h79v43h-79Z M1395,256h53v44h-53Z M1442,248h53v52h-53Z M1490,273h54v27h-54Z M1541,256h64v44h-64Z M1604,270h37v30h-37Z M766.0,300 L766.0,170 L774.0,162 L826.0,162 L834.0,170 L834.0,300 Z M778.0,162 L778.0,156 L822.0,156 L822.0,162 Z M897.9999999999999,300 L897.9999999999999,182 Q931.9999999999999,170 957.9999999999999,153 L957.9999999999999,300 Z M954.9999999999999,153 L956.9999999999999,135 L958.9999999999999,153 Z M646.0,300 L646.0,192 L698.0,184 L698.0,300 Z M0,292H1600V302H0Z"/><path class="win" d="M76,280h4v6h-4zM192,273h4v6h-4zM203,287h4v6h-4zM280,279h4v6h-4zM318,273h4v6h-4zM373,273h4v6h-4zM393,282h4v6h-4zM457,288h4v6h-4zM479,288h4v6h-4zM546,244h4v6h-4zM568,286h4v6h-4zM618,264h4v6h-4zM748,260h4v6h-4zM748,274h4v6h-4zM895,281h4v6h-4zM947,265h4v6h-4zM1109,287h4v6h-4zM1171,278h4v6h-4zM1219,284h4v6h-4zM1230,284h4v6h-4zM1294,278h4v6h-4zM1356,267h4v6h-4zM1334,281h4v6h-4zM1345,281h4v6h-4zM1402,266h4v6h-4zM1413,266h4v6h-4zM1435,280h4v6h-4zM1471,286h4v6h-4zM1482,286h4v6h-4zM1548,266h4v6h-4zM1592,266h4v6h-4zM1548,280h4v6h-4zM1581,280h4v6h-4zM814,204h4v6h-4zM774,230h4v6h-4zM794,243h4v6h-4zM774,256h4v6h-4zM784,256h4v6h-4zM774,269h4v6h-4zM804,269h4v6h-4zM814,269h4v6h-4zM794,282h4v6h-4zM925,192h4v6h-4zM935,192h4v6h-4zM905,205h4v6h-4zM925,218h4v6h-4zM905,231h4v6h-4zM915,231h4v6h-4zM925,244h4v6h-4zM905,270h4v6h-4zM945,283h4v6h-4zM654,200h4v6h-4zM684,200h4v6h-4zM674,226h4v6h-4zM684,252h4v6h-4z"/><g class="palm p1"><path d="M120.3,300 Q130.0,162.5 151.0,50.0 L158.1,50.0 Q139.3,162.5 135.7,300 Z M154.5,50.0 Q106.6,25.1 65.9,68.0 Q111.7,62.8 154.5,52.0 Z M154.5,50.0 Q123.8,11.8 86.2,35.5 Q119.0,46.2 154.5,52.0 Z M154.5,50.0 Q146.0,2.0 114.4,-2.0 Q129.9,25.0 154.5,52.0 Z M154.5,50.0 Q166.8,-3.8 145.8,-23.4 Q143.5,11.1 154.5,52.0 Z M154.5,50.0 Q185.4,8.1 185.8,-17.6 Q164.1,10.4 154.5,52.0 Z M154.5,50.0 Q190.4,42.1 217.6,32.2 Q184.3,32.1 154.5,52.0 Z M154.5,50.0 Q193.0,58.0 236.8,63.1 Q196.7,46.8 154.5,52.0 Z M154.5,50.0 Q186.8,70.8 234.2,92.1 Q197.4,62.5 154.5,52.0 Z M154.5,50.0 Q97.3,46.9 61.1,110.9 Q112.0,83.5 154.5,52.0 Z"/></g><g class="palm p2"><path d="M201.7,300 Q203.5,195.5 202.3,110.0 L208.0,110.0 Q211.1,195.5 214.3,300 Z M205.1,110.0 Q169.9,95.2 141.6,128.0 Q174.8,121.6 205.1,112.0 Z M205.1,110.0 Q182.7,83.9 156.3,101.3 Q179.9,108.1 205.1,112.0 Z M205.1,110.0 Q198.5,68.7 171.7,64.7 Q184.4,88.1 205.1,112.0 Z M205.1,110.0 Q214.6,74.6 201.7,60.8 Q199.0,83.7 205.1,112.0 Z M205.1,110.0 Q231.1,78.3 233.7,57.7 Q214.8,78.9 205.1,112.0 Z M205.1,110.0 Q238.3,101.8 262.7,92.0 Q232.2,92.7 205.1,112.0 Z M205.1,110.0 Q235.5,119.3 272.3,126.7 Q240.0,110.6 205.1,112.0 Z M205.1,110.0 Q232.3,126.9 271.6,144.1 Q240.8,119.8 205.1,112.0 Z M205.1,110.0 Q165.2,102.8 137.5,144.4 Q173.8,129.6 205.1,112.0 Z"/></g><g class="palm p3"><path d="M1256.0,300 Q1260.1,151.5 1264.1,30.0 L1271.5,30.0 Q1269.8,151.5 1272.0,300 Z M1267.8,30.0 Q1212.8,9.9 1170.1,62.2 Q1221.4,50.0 1267.8,32.0 Z M1267.8,30.0 Q1233.3,-1.8 1197.0,26.0 Q1232.0,31.4 1267.8,32.0 Z M1267.8,30.0 Q1261.0,-22.2 1228.1,-28.5 Q1242.7,1.5 1267.8,32.0 Z M1267.8,30.0 Q1282.6,-27.2 1261.5,-49.2 Q1257.4,-12.3 1267.8,32.0 Z M1267.8,30.0 Q1305.4,-12.2 1311.5,-40.5 Q1283.3,-12.5 1267.8,32.0 Z M1267.8,30.0 Q1303.6,24.5 1333.1,16.5 Q1299.1,14.3 1267.8,32.0 Z M1267.8,30.0 Q1307.5,43.9 1357.2,55.7 Q1314.5,32.7 1267.8,32.0 Z M1267.8,30.0 Q1300.6,58.6 1354.0,90.0 Q1315.0,50.9 1267.8,32.0 Z M1267.8,30.0 Q1215.9,24.2 1181.7,80.3 Q1228.3,58.0 1267.8,32.0 Z"/></g><g class="palm p1"><path d="M1369.3,300 Q1369.0,184.5 1360.9,90.0 L1367.0,90.0 Q1377.0,184.5 1382.7,300 Z M1364.0,90.0 Q1322.2,68.3 1286.7,105.7 Q1326.6,101.2 1364.0,92.0 Z M1364.0,90.0 Q1339.1,61.3 1309.9,80.6 Q1336.1,88.0 1364.0,92.0 Z M1364.0,90.0 Q1358.6,48.0 1332.3,42.9 Q1343.9,67.0 1364.0,92.0 Z M1364.0,90.0 Q1377.0,49.5 1364.0,32.5 Q1358.7,58.9 1364.0,92.0 Z M1364.0,90.0 Q1392.0,53.0 1393.0,30.0 Q1373.1,54.7 1364.0,92.0 Z M1364.0,90.0 Q1400.1,85.5 1430.9,78.3 Q1396.3,75.1 1364.0,92.0 Z M1364.0,90.0 Q1391.8,95.8 1423.5,99.4 Q1394.5,87.7 1364.0,92.0 Z M1364.0,90.0 Q1394.2,110.7 1439.4,132.3 Q1404.7,103.0 1364.0,92.0 Z M1364.0,90.0 Q1320.3,85.7 1291.9,133.3 Q1331.0,114.0 1364.0,92.0 Z"/></g><g class="palm p2"><path d="M1514.4,300 Q1523.5,212.0 1544.7,140.0 L1549.8,140.0 Q1530.2,212.0 1525.6,300 Z M1547.3,140.0 Q1516.2,128.3 1491.9,157.7 Q1520.9,151.1 1547.3,142.0 Z M1547.3,140.0 Q1524.5,116.3 1499.1,134.3 Q1522.7,139.5 1547.3,142.0 Z M1547.3,140.0 Q1541.2,106.0 1518.9,103.2 Q1529.8,122.2 1547.3,142.0 Z M1547.3,140.0 Q1553.3,105.8 1538.6,94.4 Q1538.8,116.1 1547.3,142.0 Z M1547.3,140.0 Q1571.7,111.3 1574.9,92.4 Q1556.8,111.5 1547.3,142.0 Z M1547.3,140.0 Q1569.1,135.8 1586.3,130.3 Q1565.9,129.7 1547.3,142.0 Z M1547.3,140.0 Q1570.5,145.9 1597.8,150.2 Q1573.3,139.2 1547.3,142.0 Z M1547.3,140.0 Q1569.7,154.5 1602.6,169.3 Q1577.0,148.7 1547.3,142.0 Z M1547.3,140.0 Q1512.0,132.6 1487.1,168.7 Q1519.3,156.5 1547.3,142.0 Z"/></g></svg>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/img/logo-600.webp" alt="Project Tropics Roleplay" width="120" height="120" loading="lazy">
+        <p>A serious, story-driven FiveM roleplay community set in Los Angeles.</p>
+      </div>
+      <div><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="departments.html">Departments</a></li><li><a href="applications.html">Applications</a></li><li><a href="rosters.html">Rosters</a></li><li><a href="rules.html">Rules</a></li><li><a href="resources.html">Resources</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="penal-code.html">Penal Code</a></li><li><a href="resources.html#faq">FAQ</a></li></ul></div>
+      <div><h2>Community</h2><ul>
+        <li><a href="https://discord.com/invite/ySwWpH8FgH" data-link="discord" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="https://projecttropicsrp.fivestatus.com/" data-link="status" target="_blank" rel="noopener">Server status</a></li>
+        <li><a href="https://cad.projecttropicsrp.com" data-link="cad" target="_blank" rel="noopener">CAD</a></li>
+        <li><a href="applications.html">Apply</a></li>
+      </ul></div>
+      <div><h2>Jump in</h2>
+        <p class="small" style="color:#BCA99A">Press F8 in FiveM and paste:</p>
+        <div class="connect"><code data-connect>connect cfx.re/join/vg47ee</code><button type="button" data-copy>Copy</button></div>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; <span data-year>2026</span> Project Tropics Roleplay</span>
+      <span>Not affiliated with Rockstar Games, Take-Two Interactive or Cfx.re. A fictional roleplay community.</span>
+    </div>
+  </div>
+</footer>
+<nav class="version-switch" data-banner-switch aria-label="Page banner style"><a href="#" data-banner-pick="a">Banner A</a><a href="#" data-banner-pick="b">Banner B</a></nav>
+<div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
