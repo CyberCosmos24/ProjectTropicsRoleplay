@@ -5,27 +5,27 @@
  * The FiveRoster API key stays here on Cloudflare and never reaches the browser.
  * It only READS rosters: it never enrolls, promotes, demotes or removes anyone.
  *
- * Set these in Cloudflare: Workers & Pages > projecttropicsroleplay > Settings > Variables and Secrets
- *   Five_Roster          (Secret)  the API key from the FiveRoster dashboard (already added)
- *   FIVEROSTER_API_BASE  (Text)    optional, the API address shown on FiveRoster's "API Access" page
- *   ROSTER_LAPD, ROSTER_LASD, ROSTER_CHP, ROSTER_COMMS (Text) optional, each department's roster ID
+ * Set in Cloudflare: Workers & Pages > projecttropicsroleplay > Settings > Variables and Secrets
+ *   Five_Roster  (Secret)  the API key from the FiveRoster dashboard (Production and Preview)
+ *   Optional: ROSTER_LAPD, ROSTER_LASD, ROSTER_CHP, ROSTER_COMMS (Text) = a roster's roster_uuid,
+ *   if the automatic match by roster name below picks the wrong roster.
  *
- * TO CONFIRM against the "API Access" page in the FiveRoster dashboard before going live:
- *   - the API address (API_BASE), the "get roster players" and "get active shifts" paths,
- *   - the header that carries the key, and the field names read in toMember() below.
+ * FiveRoster API (https://fiveroster.com/api-access): key in the X-API-KEY header.
+ *   GET /api/v1/rosters                          -> data[]: roster_uuid, name
+ *   GET /api/v1/rosters/{roster_uuid}            -> roster, with its flags
+ *   GET /api/v1/rosters/{roster_uuid}/players    -> data[]: player_id, player_name, rank, callsign, status, flags (sorted by rank)
+ *   GET /api/v1/shifts/active?roster_uuid=...    -> shifts[]: player_id
  */
 
-const API_BASE = "https://api.fiveroster.com/v1";          // TO CONFIRM
-const PLAYERS_PATH = (id) => `/rosters/${encodeURIComponent(id)}/players`;   // TO CONFIRM
-const ACTIVE_SHIFTS_PATH = (id) => `/rosters/${encodeURIComponent(id)}/shifts/active`; // TO CONFIRM
+const API = "https://fiveroster.com/api/v1";
 const CACHE_SECONDS = 300; // FiveRoster rate-limits each key, so every visitor shares one copy for 5 minutes
 
-// Only these departments can be asked for. Default IDs are the public roster links' names.
+// Only these departments can be asked for. "match" finds the roster by its name in FiveRoster.
 const DEPTS = {
-  lapd: { env: "ROSTER_LAPD", id: "ptrplspd" },
-  lasd: { env: "ROSTER_LASD", id: "ptrpbcso" },
-  chp: { env: "ROSTER_CHP", id: "ptrpsast" },
-  comms: { env: "ROSTER_COMMS", id: "ptrpsac" },
+  lapd: { env: "ROSTER_LAPD", match: /\b(lapd|lspd)\b|police dep/i },
+  lasd: { env: "ROSTER_LASD", match: /\b(lasd|bcso|lacsd)\b|sheriff/i },
+  chp: { env: "ROSTER_CHP", match: /\b(chp|sast|sahp)\b|highway|trooper/i },
+  comms: { env: "ROSTER_COMMS", match: /\b(lac|sacd|comms?)\b|communication|dispatch/i },
 };
 
 export async function onRequestGet({ request, env, waitUntil }) {
@@ -35,56 +35,75 @@ export async function onRequestGet({ request, env, waitUntil }) {
   if (!env.Five_Roster) return json({ error: "Rosters are not connected yet" }, 503, 60);
 
   // One shared, cached answer per department.
-  const cacheKey = new Request(`${url.origin}/api/roster?dept=${dept}`);
   const cache = caches.default;
+  const cacheKey = new Request(`${url.origin}/api/roster?dept=${dept}`);
   const hit = await cache.match(cacheKey);
   if (hit) return hit;
 
-  const rosterId = env[DEPTS[dept].env] || DEPTS[dept].id;
-  const base = (env.FIVEROSTER_API_BASE || API_BASE).replace(/\/+$/, "");
-  const headers = { Authorization: `Bearer ${env.Five_Roster}`, Accept: "application/json" }; // TO CONFIRM header
-
-  let players;
-  try {
-    const r = await fetch(base + PLAYERS_PATH(rosterId), { headers });
-    if (!r.ok) return json({ error: "Roster is unavailable right now" }, 502, 30);
-    players = await r.json();
-  } catch (e) {
-    return json({ error: "Roster is unavailable right now" }, 502, 30);
-  }
-
-  // On-duty list is a nice extra: if it fails, the roster still shows.
-  let onDuty = new Set();
-  try {
-    const r = await fetch(base + ACTIVE_SHIFTS_PATH(rosterId), { headers });
-    if (r.ok) list(await r.json()).forEach((s) => onDuty.add(String(s.playerId ?? s.memberId ?? s.player?.id ?? s.member?.id ?? s.id)));
-  } catch (e) { /* ignore */ }
-
-  const members = list(players).map((p) => toMember(p, onDuty)).filter((m) => m.name);
-  const body = { dept, updated: new Date().toISOString(), members };
-  const res = json(body, 200, CACHE_SECONDS);
-  waitUntil(cache.put(cacheKey, res.clone()));
-  return res;
-}
-
-// Keep only what the page shows. Discord IDs and other private fields are dropped here.
-function toMember(p, onDuty) {
-  const rank = p.rank && typeof p.rank === "object" ? p.rank : { name: p.rankName ?? p.rank };
-  const id = String(p.id ?? p.playerId ?? p.memberId ?? "");
-  return {
-    name: text(p.name ?? p.displayName ?? p.nickname ?? p.username),
-    callsign: text(p.callsign ?? p.callSign),
-    rank: text(rank.name ?? rank.title) || "Members",
-    rankOrder: Number(rank.position ?? rank.order ?? rank.priority ?? p.rankPosition ?? 999),
-    status: text(p.status) || "Active",
-    flags: (Array.isArray(p.flags) ? p.flags : []).map((f) => text(typeof f === "object" ? f.name ?? f.label : f)).filter(Boolean).slice(0, 4),
-    onDuty: id ? onDuty.has(id) : false,
+  const get = async (path) => {
+    const r = await fetch(API + path, { headers: { "X-API-KEY": env.Five_Roster, Accept: "application/json" } });
+    if (!r.ok) throw new Error(`FiveRoster ${r.status} on ${path.split("?")[0]}`);
+    return r.json();
   };
+
+  try {
+    // Which roster is this department?
+    let rosterId = env[DEPTS[dept].env];
+    if (!rosterId) {
+      const all = list(await get("/rosters"));
+      const found = all.find((r) => DEPTS[dept].match.test(String(r.name || "")));
+      if (!found) return json({ error: "No FiveRoster roster matches this department" }, 404, 300);
+      rosterId = found.roster_uuid;
+    }
+    const id = encodeURIComponent(rosterId);
+
+    const [players, roster, shifts] = await Promise.all([
+      get(`/rosters/${id}/players`),
+      get(`/rosters/${id}`).catch(() => null),            // only for flag names
+      get(`/shifts/active?roster_uuid=${id}`).catch(() => null), // only for "on duty"
+    ]);
+
+    // Flag IDs -> names (divisions such as K9 or FTO).
+    const flagNames = {};
+    const r0 = roster && (roster.data || roster.roster || roster);
+    (Array.isArray(r0 && r0.flags) ? r0.flags : []).forEach((f) => {
+      const fid = f && (f.flag_id ?? f.id);
+      const name = f && (f.name ?? f.flag_name ?? f.label);
+      if (fid != null && name) flagNames[String(fid)] = String(name);
+    });
+    const onDuty = new Set(list(shifts, "shifts").map((s) => String(s.player_id)));
+
+    // Players come sorted by rank, so the first time a rank appears is its order.
+    const rankOrder = {};
+    const members = list(players).map((p) => {
+      const rank = text(p.rank && typeof p.rank === "object" ? p.rank.name : p.rank) || "Members";
+      if (!(rank in rankOrder)) rankOrder[rank] = Object.keys(rankOrder).length;
+      return {
+        name: text(p.player_name ?? p.name),
+        callsign: text(p.callsign),
+        rank,
+        rankOrder: rankOrder[rank],
+        status: text(p.status) || "Active",
+        flags: (Array.isArray(p.flags) ? p.flags : [])
+          .map((f) => (f && typeof f === "object" ? text(f.name ?? f.flag_name) : flagNames[String(f)] || ""))
+          .filter(Boolean).slice(0, 4),
+        onDuty: onDuty.has(String(p.player_id)),
+      }; // Discord IDs, strikes and notes are never sent to the browser.
+    }).filter((m) => m.name);
+
+    const res = json({ dept, updated: new Date().toISOString(), members }, 200, CACHE_SECONDS);
+    waitUntil(cache.put(cacheKey, res.clone()));
+    return res;
+  } catch (e) {
+    const why = String((e && e.message) || e).slice(0, 120);
+    console.log("roster error", dept, why);
+    return json({ error: "Roster is unavailable right now", detail: why.replace(/[^\w .:/{}-]/g, "") }, 503, 30);
+  }
 }
 
-function list(d) {
+function list(d, key) {
   if (Array.isArray(d)) return d;
-  for (const k of ["players", "members", "shifts", "data", "results", "items"]) if (d && Array.isArray(d[k])) return d[k];
+  for (const k of [key, "data", "players", "rosters", "shifts"]) if (k && d && Array.isArray(d[k])) return d[k];
   return [];
 }
 function text(v) { return v == null ? "" : String(v).slice(0, 80); }
