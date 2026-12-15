@@ -53,7 +53,8 @@ export async function onRequestGet({ request, env, waitUntil }) {
       const all = list(await get("/rosters"));
       const found = all.find((r) => DEPTS[dept].match.test(String(r.name || "")));
       if (!found) return json({ error: "No FiveRoster roster matches this department" }, 404, 300);
-      rosterId = found.roster_uuid;
+      rosterId = found.roster_uuid ?? found.uuid ?? found.rosterUuid ?? found.id;
+      if (!rosterId) throw new Error("roster has no id field: " + Object.keys(found).join(" "));
     }
     const id = encodeURIComponent(rosterId);
 
