@@ -37,9 +37,12 @@ export async function onRequestGet({ request, env, waitUntil }) {
 
   // City-wide units and calls.
   let city = null;
-  if (env.CDE_COMMUNITY_ID) {
+  // Accept any variable whose name mentions "community" (e.g. CDE_COMMUNITY_ID, CDE_Community_ID).
+  const communityKey = Object.keys(env).find(k => /community/i.test(k) && typeof env[k] === "string" && env[k].trim());
+  const communityId = communityKey ? env[communityKey].trim() : "";
+  if (communityId) {
     try {
-      const m = await get(`/communities/${encodeURIComponent(env.CDE_COMMUNITY_ID)}/metrics?window=24h`);
+      const m = await get(`/communities/${encodeURIComponent(communityId)}/metrics?window=24h`);
       const units = (d) => ({ online: n(d && d.onlineUnits), available: n(d && d.availableUnits), busy: n(d && d.busyUnits) });
       const by = m.unitsByDepartment || {};
       const add = (...ds) => ds.reduce((a, d) => ({ online: a.online + d.online, available: a.available + d.available, busy: a.busy + d.busy }), { online: 0, available: 0, busy: 0 });
@@ -53,7 +56,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
       };
     } catch (e) { problems.push(msg(e)); }
   } else {
-    problems.push("CDE_COMMUNITY_ID is not set");
+    problems.push("No community ID variable found (name it like CDE_COMMUNITY_ID)");
   }
 
   // Reports filed in the last 30 days, counted by officer and type. Subjects are never read out.
