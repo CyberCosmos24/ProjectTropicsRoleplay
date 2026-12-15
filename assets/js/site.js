@@ -58,6 +58,80 @@
     });
   }
 
+  /* ---------- Live rosters (FiveRoster, through the site's /api/roster helper) ----------
+     If the helper isn't reachable (local preview, key not set), the page keeps its roster links. */
+  var live = $("[data-live-roster]");
+  if (live && CFG.liveRosters !== false && window.fetch) {
+    var lrTabs = $$("[data-lr-dept]", live);
+    var lrBody = $("[data-lr-body]", live), lrStats = $("[data-lr-stats]", live), lrUpd = $("[data-lr-updated]", live);
+    var lrSearch = $("[data-lr-search]", live), lrOpen = $("[data-lr-open]", live), lrPanel = $("#lr-panel", live);
+    var lrData = {}, lrNow = null;
+    var api = CFG.rosterApi || "/api/roster";
+    var getRoster = function (dept) {
+      if (lrData[dept]) return Promise.resolve(lrData[dept]);
+      return fetch(api + "?dept=" + encodeURIComponent(dept), { headers: { Accept: "application/json" } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) { if (!d || !Array.isArray(d.members)) throw new Error("bad"); lrData[dept] = d; return d; });
+    };
+    var renderRoster = function () {
+      var d = lrData[lrNow]; if (!d) return;
+      var q = lrSearch.value.trim().toLowerCase();
+      var members = d.members.filter(function (m) { return m && (!q || ((m.name || "") + " " + (m.callsign || "")).toLowerCase().indexOf(q) > -1); });
+      var groups = {}, order = [];
+      members.forEach(function (m) {
+        var k = m.rank || "Members";
+        if (!groups[k]) { groups[k] = { rank: k, n: typeof m.rankOrder === "number" ? m.rankOrder : 999, list: [] }; order.push(groups[k]); }
+        groups[k].list.push(m);
+      });
+      order.sort(function (a, b) { return a.n - b.n; });
+      var onDuty = d.members.filter(function (m) { return m && m.onDuty; }).length;
+      lrStats.innerHTML = '<span class="lr-stat"><b>' + esc(d.members.length) + '</b> members</span>' +
+        (onDuty ? '<span class="lr-stat lr-stat--on"><b>' + esc(onDuty) + '</b> on duty now</span>' : "");
+      lrBody.innerHTML = order.length ? order.map(function (g) {
+        return '<div class="lr-group"><h3 class="lr-rank">' + esc(g.rank) + ' <span>' + esc(g.list.length) + '</span></h3><ul class="lr-list">' +
+          g.list.map(function (m) {
+            var st = String(m.status || "");
+            var cls = m.onDuty ? "on" : (/leave|loa|inactive/i.test(st) ? "away" : "");
+            return '<li><span class="lr-call">' + esc(m.callsign || "") + '</span><span class="lr-name">' + esc(m.name) + '</span>' +
+              '<span class="lr-flags">' + (Array.isArray(m.flags) ? m.flags : []).map(function (f) { return '<span class="lr-flag">' + esc(f) + '</span>'; }).join("") + '</span>' +
+              '<span class="lr-status ' + cls + '">' + esc(m.onDuty ? "On duty" : (st || "Active")) + '</span></li>';
+          }).join("") + '</ul></div>';
+      }).join("") : '<p class="lr-empty">No one matches that search.</p>';
+      var t = new Date(d.updated);
+      lrUpd.textContent = isNaN(t) ? "" : "Updated " + t.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    };
+    var showDept = function (tab, focus) {
+      lrNow = tab.getAttribute("data-lr-dept");
+      lrTabs.forEach(function (t) { var on = t === tab; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; });
+      lrPanel.setAttribute("aria-labelledby", tab.id);
+      if (focus) tab.focus();
+      lrOpen.href = (CFG.rosters || {})[lrNow] || "#";
+      if (!lrData[lrNow]) lrBody.innerHTML = '<p class="lr-empty">Loading the roster</p>';
+      getRoster(lrNow).then(renderRoster, function () {
+        lrStats.innerHTML = "";
+        lrBody.innerHTML = '<p class="lr-empty">This roster can\'t be loaded right now. <a href="' + esc(lrOpen.href) + '" target="_blank" rel="noopener">Open it on FiveRoster</a>.</p>';
+      });
+    };
+    lrTabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { showDept(t); });
+      t.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowRight") n = lrTabs[(i + 1) % lrTabs.length];
+        if (e.key === "ArrowLeft") n = lrTabs[(i - 1 + lrTabs.length) % lrTabs.length];
+        if (e.key === "Home") n = lrTabs[0];
+        if (e.key === "End") n = lrTabs[lrTabs.length - 1];
+        if (n) { e.preventDefault(); showDept(n, true); }
+      });
+    });
+    lrSearch.addEventListener("input", renderRoster);
+    // Show the live section only once the first roster has loaded; the links stay as the fallback.
+    getRoster(lrTabs[0].getAttribute("data-lr-dept")).then(function () {
+      live.hidden = false;
+      var fb = $("[data-roster-fallback] .roster-list"); if (fb) fb.hidden = true;
+      showDept(lrTabs[0]);
+    }, function () { /* keep the roster links */ });
+  }
+
   /* ---------- Links from config ---------- */
   var LINKS = { discord: CFG.discordInvite, status: CFG.statusPage, cad: CFG.cad, cadCommunity: CFG.cadCommunity, businesses: CFG.businesses, fivem: CFG.fivemJoinUrl };
   $$("[data-link]").forEach(function (a) {
