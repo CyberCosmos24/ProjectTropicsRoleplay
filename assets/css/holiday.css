@@ -157,3 +157,23 @@
 @media print { .xmas-flight, .xmas-roofs { display: none !important; } }
 /* Phones: fly Santa in the open sky between the buttons and the city */
 @media (max-width: 700px) { .cta .xmas-sleigh { top: auto; bottom: 22%; width: 240px; } }
+
+/* Keep page titles and text above the flying sleigh */
+:root[data-holiday] .page-head .wrap { z-index: 2; }
+
+/* Phones and tablets: the page banners have no open sky beside the text, so Santa only flies on the home page there */
+@media (max-width: 1100px) { .page-head .xmas-flight { display: none; } }
+
+/* Phones: move the snowflake into the menu so the header doesn't get crowded */
+.holiday-toggle.in-menu { display: none; }
+@media (max-width: 560px) {
+  .header-tools .holiday-toggle { display: none; }
+  .holiday-toggle.in-menu {
+    display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px;
+    padding: 12px 10px; border: 2px solid var(--ink); border-radius: 10px; background: transparent;
+    font: 600 1.1rem/1 var(--body); color: var(--ink); cursor: pointer; text-align: left;
+  }
+  .holiday-toggle.in-menu svg { width: 22px; height: 22px; flex: none; }
+  .xmas-banner { font-size: .85rem; padding-block: 6px; }
+  .xmas-count { margin-left: 6px; }
+}

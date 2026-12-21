@@ -178,21 +178,33 @@
     }
   }
 
+  var buttons = [];
   function set(on) {
     if (on) doc.setAttribute("data-holiday", H.theme); else doc.removeAttribute("data-holiday");
     deco.forEach(function (el) { el.hidden = !on; });
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-    btn.title = on ? "Hide holiday theme" : "Show holiday theme";
-    btn.setAttribute("aria-label", btn.title);
+    var label = on ? "Hide holiday theme" : "Show holiday theme";
+    buttons.forEach(function (b) {
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.title = label;
+      if (b.classList.contains("in-menu")) b.lastChild.textContent = label; else b.setAttribute("aria-label", label);
+    });
     try { on ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, "1"); } catch (e) { /* private mode */ }
   }
 
-  // Snowflake button next to the light/dark switch
-  var btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "icon-btn holiday-toggle";
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l3.4-.4-1-3.2M20 13.5l-3.4.4 1 3.2M4 13.5l3.4.4-1 3.2M20 10.5l-3.4-.4 1-3.2"/></svg>';
-  btn.addEventListener("click", function () { set(!doc.hasAttribute("data-holiday")); });
+  // Snowflake button next to the light/dark switch, and a copy in the phone menu
+  var FLAKE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l3.4-.4-1-3.2M20 13.5l-3.4.4 1 3.2M4 13.5l3.4.4-1 3.2M20 10.5l-3.4-.4 1-3.2"/></svg>';
+  function makeButton(cls) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = cls;
+    b.innerHTML = FLAKE + (cls.indexOf("in-menu") > -1 ? "<span></span>" : "");
+    b.addEventListener("click", function () { set(!doc.hasAttribute("data-holiday")); });
+    buttons.push(b);
+    return b;
+  }
+  var btn = makeButton("icon-btn holiday-toggle");
+  var nav = document.querySelector(".nav");
+  if (nav) nav.appendChild(makeButton("holiday-toggle in-menu"));
 
   build();
   if (H.festive !== false) buildFestive();
