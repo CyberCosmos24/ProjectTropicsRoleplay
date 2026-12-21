@@ -51,7 +51,7 @@
 .xmas-lights i:nth-child(4n)   { --c: #4FA3FF; animation-delay: 1.8s; }
 .xmas-lights i:nth-child(n+21) { display: none; }  /* fewer bulbs on phones */
 @media (min-width: 760px) { .xmas-lights i:nth-child(n+21) { display: block; } }
-@keyframes xmas-twinkle { 50% { opacity: .45; box-shadow: none; } }
+@keyframes xmas-twinkle { 50% { opacity: .45; } }  /* opacity only: cheap to animate */
 
 /* Snow: light, behind clicks, GPU-friendly (transform only) */
 .xmas-snow { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }

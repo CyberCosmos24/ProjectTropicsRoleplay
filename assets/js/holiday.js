@@ -12,7 +12,7 @@
   var H = (window.PT_CONFIG || {}).holiday;
   if (!H || !H.theme) return;
   var doc = document.documentElement;
-  var KEY = "pt-holiday-hidden-" + new Date().getFullYear();
+  var KEY = "pt-holiday-hidden";  // one choice for the whole season, including New Year's Day
 
   function inWindow() {
     var now = new Date();
@@ -179,7 +179,7 @@
   }
 
   var buttons = [];
-  function set(on) {
+  function set(on, fromUrl) {
     if (on) doc.setAttribute("data-holiday", H.theme); else doc.removeAttribute("data-holiday");
     deco.forEach(function (el) { el.hidden = !on; });
     var label = on ? "Hide holiday theme" : "Show holiday theme";
@@ -188,6 +188,7 @@
       b.title = label;
       if (b.classList.contains("in-menu")) b.lastChild.textContent = label; else b.setAttribute("aria-label", label);
     });
+    if (fromUrl) return;  // ?holiday=on is for testing and never changes a visitor's saved choice
     try { on ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, "1"); } catch (e) { /* private mode */ }
   }
 
@@ -204,15 +205,27 @@
   }
   var btn = makeButton("icon-btn holiday-toggle");
   var nav = document.querySelector(".nav");
-  if (nav) nav.appendChild(makeButton("holiday-toggle in-menu"));
+  if (nav) {
+    // Before the last menu link, so the menu's keyboard focus loop still reaches it
+    var navLinks = nav.querySelectorAll("a");
+    nav.insertBefore(makeButton("holiday-toggle in-menu"), navLinks.length ? navLinks[navLinks.length - 1] : null);
+  }
 
-  build();
-  if (H.festive !== false) buildFestive();
-  var tools = document.querySelector(".header-tools");
-  var themeBtn = tools && tools.querySelector(".theme-toggle");
-  if (tools) tools.insertBefore(btn, themeBtn ? themeBtn.nextSibling : tools.firstChild);
+  // Add the decorations once holiday.css has loaded, so nothing shows unstyled on a slow connection
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    build();
+    if (H.festive !== false) buildFestive();
+    var tools = document.querySelector(".header-tools");
+    var themeBtn = tools && tools.querySelector(".theme-toggle");
+    if (tools) tools.insertBefore(btn, themeBtn ? themeBtn.nextSibling : tools.firstChild);
 
-  var hidden = false;
-  try { hidden = localStorage.getItem(KEY) === "1"; } catch (e) { /* private mode */ }
-  set(force === "on" ? true : !hidden);
+    var hidden = false;
+    try { hidden = localStorage.getItem(KEY) === "1"; } catch (e) { /* private mode */ }
+    if (force === "on") set(true, true); else set(!hidden);
+  }
+  css.onload = start;
+  css.onerror = function () { started = true; };  // no styles, no decorations
 })();
