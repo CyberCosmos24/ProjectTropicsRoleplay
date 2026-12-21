@@ -61,6 +61,20 @@ window.PT_CONFIG = {
   // CSV was last uploaded to GitHub.
   penalCodeUpdated: "",
 
+  // Holiday theme. mode: "auto" (only between start and end, MM-DD),
+  // "on" (always) or "off" (never). Visitors can still hide it with the
+  // snowflake button, and their choice is remembered.
+  holiday: {
+    theme: "christmas",
+    mode: "auto",
+    start: "12-01",
+    end: "01-01",
+    snow: true,
+    lights: true,
+    festive: true,   // Santa's sleigh, rooftop lights, city tree, countdown
+    banner: "Happy holidays from Project Tropics. Stay safe on the roads this season!"
+  },
+
   // CAD (Open CAD button on the Resources page)
   cad: "https://cad.projecttropicsrp.com",
 

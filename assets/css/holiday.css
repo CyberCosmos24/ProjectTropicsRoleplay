@@ -1,0 +1,159 @@
+/* =========================================================
+   PROJECT TROPICS — CHRISTMAS THEME
+   Only loaded by holiday.js during the holiday dates. Every rule
+   is scoped to [data-holiday="christmas"], so the snowflake button
+   switches all of it off at once.
+   ========================================================= */
+
+/* Festive colours: swap the pink accent for holly red, add pine green */
+:root[data-holiday="christmas"] {
+  --pink: #D62839;
+  --coral: #E4572E;
+  --link: #B3122A;
+  --xmas-red: #D62839;
+  --xmas-green: #1E7A46;
+}
+:root[data-holiday="christmas"][data-theme="dark"] { --link: #FF8A8A; }
+@media (prefers-color-scheme: dark) {
+  :root[data-holiday="christmas"]:not([data-theme="light"]) { --link: #FF8A8A; }
+}
+
+/* Snowflake button: shows a "pressed" ring while the theme is on */
+.holiday-toggle[aria-pressed="true"] { background: var(--xmas-green, #1E7A46); color: #fff; border-color: var(--ink); }
+
+/* Message strip */
+.xmas-banner {
+  position: relative; z-index: 51;
+  padding: 8px var(--gutter); text-align: center;
+  font: 600 .95rem/1.3 var(--body); color: #fff;
+  background: repeating-linear-gradient(135deg, #B3122A 0 22px, #C8203A 22px 44px);
+  border-bottom: 2px solid var(--ink);
+}
+
+/* String of lights hanging under the header */
+.xmas-lights {
+  position: absolute; left: 0; right: 0; bottom: -14px; height: 16px;
+  display: flex; justify-content: space-between; padding: 0 12px;
+  pointer-events: none; overflow: hidden;
+}
+.xmas-lights::before { /* the wire */
+  content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 12px;
+  border-bottom: 2px solid var(--ink); border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.xmas-lights i {
+  position: relative; top: 2px; width: 8px; height: 12px; border-radius: 50% 50% 45% 45%;
+  background: var(--c, #FCBD3D); box-shadow: 0 2px 10px 1px var(--c, #FCBD3D);
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+.xmas-lights i:nth-child(4n+1) { --c: #D62839; }
+.xmas-lights i:nth-child(4n+2) { --c: #2FBF71; animation-delay: .6s; }
+.xmas-lights i:nth-child(4n+3) { --c: #FCBD3D; animation-delay: 1.2s; }
+.xmas-lights i:nth-child(4n)   { --c: #4FA3FF; animation-delay: 1.8s; }
+.xmas-lights i:nth-child(n+21) { display: none; }  /* fewer bulbs on phones */
+@media (min-width: 760px) { .xmas-lights i:nth-child(n+21) { display: block; } }
+@keyframes xmas-twinkle { 50% { opacity: .45; box-shadow: none; } }
+
+/* Snow: light, behind clicks, GPU-friendly (transform only) */
+.xmas-snow { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.xmas-snow i {
+  position: absolute; top: -10px; width: var(--size); height: var(--size);
+  border-radius: 50%; background: #fff; opacity: .85;
+  box-shadow: 0 0 4px rgba(0, 0, 0, .25);
+  animation: xmas-fall linear infinite;
+}
+@keyframes xmas-fall { to { transform: translate3d(var(--drift), 105vh, 0); } }
+
+/* Candy-cane stripe on the main buttons */
+:root[data-holiday="christmas"] .btn--gold {
+  background: repeating-linear-gradient(135deg, var(--gold) 0 12px, #fff3d6 12px 24px);
+}
+
+/* Little Santa hat on the header logo */
+:root[data-holiday="christmas"] .brand { position: relative; }
+:root[data-holiday="christmas"] .brand::before {
+  content: ""; position: absolute; left: 18px; top: -4px; width: 30px; height: 22px;
+  transform: rotate(-18deg); pointer-events: none;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M4 24 C8 8 22 0 34 10 L30 14 C26 10 20 10 16 22 Z' fill='%23D62839' stroke='%23000' stroke-width='2'/%3E%3Crect x='2' y='21' width='18' height='7' rx='3.5' fill='%23fff' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='34' cy='12' r='4' fill='%23fff' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+/* Hide everything holiday when the visitor switches it off, and in print */
+:root:not([data-holiday]) .xmas-lights,
+:root:not([data-holiday]) .xmas-snow,
+:root:not([data-holiday]) .xmas-banner { display: none; }
+@media print { .xmas-lights, .xmas-snow, .xmas-banner, .holiday-toggle { display: none !important; } }
+
+/* =========================================================
+   VERSION 2 EXTRAS: Santa's sleigh, rooftop snow and lights,
+   a lit tree in the city, countdown, snowy footer
+   ========================================================= */
+
+/* Countdown chip in the message strip */
+.xmas-count {
+  display: inline-block; margin-left: 10px; padding: 1px 10px; border-radius: 99px;
+  background: #fff; color: #B3122A; font-weight: 700; white-space: nowrap;
+}
+
+/* Santa's sleigh crossing the sky above the skyline */
+.xmas-flight { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.xmas-sleigh {
+  position: absolute; top: 40%; left: 0; width: clamp(260px, 36vw, 540px); height: auto;
+  color: var(--city); fill: currentColor;
+  animation: xmas-fly 22s linear infinite;
+}
+.page-head .xmas-sleigh { top: 50%; width: clamp(180px, 22vw, 320px); animation-duration: 18s; }
+.xmas-sleigh .lines { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.xmas-sleigh .sled { animation: xmas-bob 1.6s ease-in-out infinite; }
+.xmas-sleigh .deer { animation: xmas-bob 0.8s ease-in-out infinite; }
+.xmas-sleigh .suit { fill: #D62839; }
+.xmas-sleigh .arm { fill: none; stroke: #D62839; stroke-width: 6.5; stroke-linecap: round; }
+.xmas-sleigh .fur { fill: #FFFFFF; }
+.xmas-sleigh .face { fill: #F4C7A4; }
+.xmas-sleigh .nosey { fill: #E58F86; }
+.xmas-sleigh .eye, .xmas-sleigh .belt, .xmas-sleigh .mitt { fill: #111; }
+.xmas-sleigh .buckle { fill: none; stroke: #FCBD3D; stroke-width: 1.3; }
+.xmas-sleigh .sack { fill: #8B5A2B; }
+.xmas-sleigh .gift { fill: #2FBF71; }
+.xmas-sleigh .ribbon { fill: none; stroke: #FCBD3D; stroke-width: 1.6; }
+.xmas-sleigh .trim { fill: none; stroke: #FCBD3D; stroke-width: 1.6; stroke-linecap: round; }
+.xmas-sleigh .nose { fill: #FF2A2A; filter: drop-shadow(0 0 3px #FF2A2A) drop-shadow(0 0 7px #FF5A5A); animation: xmas-nose 1.2s ease-in-out infinite; }
+@keyframes xmas-fly {
+  0%   { transform: translate(-110%, 40px) rotate(-6deg); }
+  70%  { transform: translate(calc(100vw + 10%), -30px) rotate(-6deg); }
+  100% { transform: translate(calc(100vw + 10%), -30px) rotate(-6deg); }  /* short rest off screen */
+}
+@keyframes xmas-bob { 50% { transform: translateY(-3px); } }
+@keyframes xmas-nose { 50% { opacity: .6; } }
+/* Visitors who turn off motion get Santa parked in the sky instead */
+.xmas-flight.still .xmas-sleigh { animation: none; left: auto; right: 6%; transform: rotate(-6deg); }
+.xmas-flight.still .deer, .xmas-flight.still .sled, .xmas-flight.still .nose { animation: none; }
+
+/* At night the sleigh gets a soft moonlit edge so it shows against the dark sky */
+:root[data-theme="dark"] .xmas-sleigh { filter: drop-shadow(0 0 1px #FFF1DC) drop-shadow(0 0 6px rgba(244, 155, 216, .55)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .xmas-sleigh { filter: drop-shadow(0 0 1px #FFF1DC) drop-shadow(0 0 6px rgba(244, 155, 216, .55)); }
+}
+
+/* Snow on the rooftops, and lights along them */
+.xmas-roofs .snowcap { fill: #fff; }
+.xmas-roofs .bulb { animation: xmas-twinkle 2.4s ease-in-out infinite; }
+.xmas-roofs .bulb.b1 { animation-delay: .8s; }
+.xmas-roofs .bulb.b2 { animation-delay: 1.6s; }
+.xmas-tree .star { fill: #FCBD3D; filter: drop-shadow(0 0 4px #FCBD3D); }
+.skyline .xmas-tree .city { fill: var(--city); }
+
+/* Snow drifting over the top of the footer */
+:root[data-holiday="christmas"] .site-footer { position: relative; }
+:root[data-holiday="christmas"] .site-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 18px; pointer-events: none;
+  background: radial-gradient(circle at 12px -4px, #fff 14px, transparent 15px) 0 0 / 34px 18px repeat-x;
+}
+
+:root:not([data-holiday]) .xmas-flight,
+:root:not([data-holiday]) .xmas-roofs { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-lights i, .xmas-roofs .bulb { animation: none; }
+}
+@media print { .xmas-flight, .xmas-roofs { display: none !important; } }
+/* Phones: fly Santa in the open sky between the buttons and the city */
+@media (max-width: 700px) { .cta .xmas-sleigh { top: auto; bottom: 22%; width: 240px; } }
